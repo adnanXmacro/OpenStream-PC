@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src * blob: data:; connect-src *; worker-src blob:">
+  <title>OpenStream PC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="idle">
+    <div class="card">
+      <img class="logo" src="logo.png" alt="">
+      <h1>OpenStream PC</h1>
+      <p class="sub">Ready to play from your phone</p>
+
+      <div class="pair">
+        <div class="pin-box">
+          <div class="label">Pairing PIN</div>
+          <div id="pin" class="pin">------</div>
+          <div id="lock" class="lock" hidden></div>
+          <div class="label addr-label">This PC</div>
+          <div id="addrs" class="addrs"></div>
+        </div>
+        <div class="qr-box">
+          <img id="qr" alt="" hidden>
+          <div id="qr-none" class="muted">No network found</div>
+          <div class="muted small">Scan with the OpenStream app</div>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li>Open OpenStream on your phone and start playing something.</li>
+        <li>In the player, tap the <b>TV</b> button and choose this PC (or scan the QR code / enter the PIN).</li>
+        <li>Your phone becomes the remote.</li>
+      </ol>
+
+      <div class="footer">
+        <span id="devices" class="muted"></span>
+        <button id="forget" class="link" hidden>Forget all phones</button>
+      </div>
+      <p class="muted small">Phone can't find this PC? Allow OpenStream PC on <b>private networks</b> in the Windows Firewall prompt, and make sure both are on the same Wi-Fi.</p>
+      <p id="version" class="muted small"></p>
+    </div>
+  </section>
+
+  <section id="player" hidden>
+    <video id="video" playsinline></video>
+    <div id="buffering" class="buffering" hidden>Loading…</div>
+    <div id="overlay" class="overlay">
+      <div class="top">
+        <div class="titles"><div id="title" class="title"></div><div id="episode" class="episode"></div></div>
+        <button id="stop" class="btn" title="Stop and go back">Stop</button>
+      </div>
+      <div class="bottom">
+        <input id="seek" class="seek" type="range" min="0" max="1000" value="0">
+        <div class="row">
+          <button id="back10" class="btn" title="Back 10 s">-10</button>
+          <button id="play" class="btn primary" title="Play / pause">Play</button>
+          <button id="fwd10" class="btn" title="Forward 10 s">+10</button>
+          <span id="time" class="time">0:00 / 0:00</span>
+          <span class="spacer"></span>
+          <button id="cc" class="btn" title="Subtitles" hidden>CC</button>
+          <input id="vol" class="vol" type="range" min="0" max="100" value="100" title="Volume">
+          <button id="full" class="btn" title="Fullscreen">Full</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="../node_modules/hls.js/dist/hls.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
