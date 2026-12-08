@@ -66,3 +66,4 @@ UDP discovery on 47832). See `docs/PROTOCOL.md`. The network identifiers keep th
 
 ## License
 MIT (see `LICENSE`). Third-party notices: `NOTICE.md`.
+Co-authored-by: mim-makes-monsters <278130742+mim-makes-monsters@users.noreply.github.com>
